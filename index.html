@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Tools</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        /* Header and Navigation */
+        header {
+            background: #333;
+            color: #fff;
+            padding: 1rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 1rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: #555;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            margin: 3px 0;
+        }
+
+        /* Main content */
+        main {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #333;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 0.5rem;
+        }
+
+        .tool {
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .tool h2 {
+            margin-bottom: 1rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        input {
+            padding: 0.5rem;
+            margin-top: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 1rem;
+            background: #333;
+            color: #fff;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        .result {
+            margin-top: 1rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: #333;
+            color: #fff;
+            margin-top: 2rem;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #333;
+                padding: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Student Tools</div>
+            <ul class="nav-links">
+                <li><a href="#" data-section="home">Home</a></li>
+                <li><a href="#" data-section="percentage">Percentage Calculator</a></li>
+                <li><a href="#" data-section="age">Age Calculator</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>Welcome to Student Tools</h1>
+                <p>Useful calculators for students. Choose a tool below!</p>
+                <a href="#" class="btn" data-section="percentage">Percentage Calculator</a>
+                <a href="#" class="btn" data-section="age">Age Calculator</a>
+            </div>
+        </section>
+        <section id="percentage" class="section">
+            <div class="tool">
+                <h2>Percentage Calculator</h2>
+                <form id="percentageForm">
+                    <label for="value">Value:</label>
+                    <input type="number" id="value" required>
+                    <label for="total">Total:</label>
+                    <input type="number" id="total" required>
+                    <button type="submit">Calculate Percentage</button>
+                </form>
+                <div id="percentageResult" class="result"></div>
+            </div>
+        </section>
+        <section id="age" class="section">
+            <div class="tool">
+                <h2>Age Calculator</h2>
+                <form id="ageForm">
+                    <label for="birthdate">Birthdate:</label>
+                    <input type="date" id="birthdate" required>
+                    <button type="submit">Calculate Age</button>
+                </form>
+                <div id="ageResult" class="result"></div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Student Tools. All rights reserved.</p>
+    </footer>
+    <script>
+        // Navigation functionality
+        const navLinks = document.querySelectorAll('.nav-links a, .btn');
+        const sections = document.querySelectorAll('.section');
+        const hamburger = document.querySelector('.hamburger');
+        const navList = document.querySelector('.nav-links');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('data-section');
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(sectionId).classList.add('active');
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                navList.classList.remove('active'); // Close mobile menu
+            });
+        });
+
+        hamburger.addEventListener('click', function() {
+            navList.classList.toggle('active');
+        });
+
+        // Percentage Calculator
+        document.getElementById('percentageForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const value = parseFloat(document.getElementById('value').value);
+            const total = parseFloat(document.getElementById('total').value);
+            if (total !== 0) {
+                const percentage = (value / total) * 100;
+                document.getElementById('percentageResult').textContent = `Percentage: ${percentage.toFixed(2)}%`;
+            } else {
+                document.getElementById('percentageResult').textContent = 'Total cannot be zero.';
+            }
+        });
+
+        // Age Calculator
+        document.getElementById('ageForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const birthdate = new Date(document.getElementById('birthdate').value);
+            const today = new Date();
+            let ageYears = today.getFullYear() - birthdate.getFullYear();
+            let ageMonths = today.getMonth() - birthdate.getMonth();
+            let ageDays = today.getDate() - birthdate.getDate();
+
+            if (ageDays < 0) {
+                ageMonths--;
+                ageDays += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+            }
+            if (ageMonths < 0) {
+                ageYears--;
+                ageMonths += 12;
+            }
+
+            document.getElementById('ageResult').textContent = `Age: ${ageYears} years, ${ageMonths} months, ${ageDays} days`;
+        });
+    </script>
+</body>
+</html>
